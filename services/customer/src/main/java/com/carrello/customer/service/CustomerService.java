@@ -63,7 +63,7 @@ public class CustomerService {
         repo.findById(id).orElseThrow(() -> new CustomerNotFoundException("No customer found")));
   }
 
-  public Void deleteCustomer(String id) {
+  public void deleteCustomer(String id) {
     repo.deleteById(id);
   }
 }
