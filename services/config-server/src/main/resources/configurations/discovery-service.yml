@@ -1,0 +1,12 @@
+eureka:
+  instant:
+    hostname: localhost
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}/${server.port}/eureka   #it's better than typing localhost/8761 :D
+
+
+server:
+  port: 8761
