@@ -10,4 +10,7 @@ public record ProductResponse(
     String description,
     BigDecimal price,
     Integer availableQuantity,
-    Integer category_id) {}
+    Integer categoryId,
+    String categoryName,
+    String categoryDescription
+) {}

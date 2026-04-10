@@ -2,11 +2,14 @@ package com.carrello.product.mapper;
 
 import com.carrello.product.entity.Category;
 import com.carrello.product.entity.Product;
+import com.carrello.product.record.ProductPurchaseResponse;
 import com.carrello.product.record.ProductRequest;
 import com.carrello.product.record.ProductResponse;
 import lombok.Builder;
+import org.springframework.stereotype.Component;
 
 @Builder
+@Component
 public class ProductMapper {
   public Product toProduct(ProductRequest request) {
     return Product.builder()
@@ -20,12 +23,22 @@ public class ProductMapper {
 
   public ProductResponse toProductResponse(Product product) {
     return ProductResponse.builder()
-        .category_id(product.getCategory().getId())
+        .categoryId(product.getCategory().getId())
         .description(product.getDescription())
         .id(product.getId())
         .availableQuantity(product.getAvailableQuantity())
         .name(product.getName())
         .price(product.getPrice())
+        .categoryName(product.getCategory().getName())
+        .categoryDescription(product.getCategory().getDescription())
+        .build();
+  }
+
+  public ProductPurchaseResponse toProductPurchaseResponse(Product product) {
+    return ProductPurchaseResponse.builder()
+        .productId(product.getId())
+        .description(product.getDescription())
+        .name(product.getName()).price(product.getPrice())
         .build();
   }
 }
