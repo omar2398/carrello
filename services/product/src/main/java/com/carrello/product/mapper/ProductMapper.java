@@ -38,7 +38,9 @@ public class ProductMapper {
     return ProductPurchaseResponse.builder()
         .productId(product.getId())
         .description(product.getDescription())
-        .name(product.getName()).price(product.getPrice())
+        .name(product.getName())
+        .price(product.getPrice())
+        .quantity(product.getAvailableQuantity())
         .build();
   }
 }

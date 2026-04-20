@@ -8,5 +8,6 @@ public record ProductPurchaseResponse(
         Integer productId,
         String name,
         String description,
-        BigDecimal price
+        BigDecimal price,
+        Integer quantity
 ) {}
