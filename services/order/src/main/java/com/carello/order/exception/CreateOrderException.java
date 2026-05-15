@@ -3,6 +3,6 @@ package com.carello.order.exception;
 import lombok.Data;
 
 @Data
-public class CustomerNotFoundException extends RuntimeException {
+public class CreateOrderException extends RuntimeException {
   private final String message;
 }

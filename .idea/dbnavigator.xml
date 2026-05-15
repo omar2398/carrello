@@ -54,7 +54,7 @@
       <console name="Connection 1" type="STANDARD" schema="postgres" session="Main" />
     </connection>
     <connection id="dc4c9a6d-b69c-4bb3-a9eb-a5dd3da2dd46">
-      <console name="ms-product" type="STANDARD" schema="product" session="Main" />
+      <console name="ms-product" type="STANDARD" schema="public" session="Main"><![CDATA[SELECT * FROM flyway_schema_history;]]></console>
     </connection>
   </component>
   <component name="DBNavigator.Project.DatabaseEditorStateManager">
@@ -75,6 +75,8 @@
   </component>
   <component name="DBNavigator.Project.DatasetFilterManager">
     <filter-actions connection-id="dc4c9a6d-b69c-4bb3-a9eb-a5dd3da2dd46" dataset="public.flyway_schema_history" active-filter-id="EMPTY_FILTER" />
+    <filter-actions connection-id="dc4c9a6d-b69c-4bb3-a9eb-a5dd3da2dd46" dataset="public.category" active-filter-id="EMPTY_FILTER" />
+    <filter-actions connection-id="dc4c9a6d-b69c-4bb3-a9eb-a5dd3da2dd46" dataset="public.product" active-filter-id="EMPTY_FILTER" />
   </component>
   <component name="DBNavigator.Project.ExecutionManager">
     <retain-sticky-names value="false" />
@@ -87,7 +89,9 @@
     <filters />
   </component>
   <component name="DBNavigator.Project.ScriptExecutionManager" clear-outputs="true">
-    <recently-used-interfaces />
+    <recently-used-interfaces>
+      <mapping database-type="POSTGRES" interface-id="DEFAULT" />
+    </recently-used-interfaces>
   </component>
   <component name="DBNavigator.Project.Settings">
     <connections>

@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order
+    username: omar
+    password: omar
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database: POSTGRESQL
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8070
+
+
+application:
+  config:
+    #ToDo
+    #later I will change the port number, and will use the GW
+    customer-url: http://localhost:8090/api/customers
+    payment-url: http://localhost:8060/api/payments
+    product-url: http://localhost:8050/api/products
+

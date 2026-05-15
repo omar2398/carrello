@@ -1,4 +1,6 @@
 package com.carello.order.record;
 
-public record OrderResponse() {
-}
+import lombok.Builder;
+
+@Builder
+public record OrderResponse() {}

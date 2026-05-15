@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Carrello.iml" filepath="$PROJECT_DIR$/.idea/Carrello.iml" />
+      <module fileurl="file://$USER_HOME$/Downloads/discovery/discovery.iml" filepath="$USER_HOME$/Downloads/discovery/discovery.iml" />
     </modules>
   </component>
 </project>

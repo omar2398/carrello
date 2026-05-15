@@ -1,4 +1,11 @@
 package com.carello.order.record;
 
-public record CustomerResponse() {
-}
+import lombok.Builder;
+
+@Builder
+public record CustomerResponse(
+        String id,
+        String firstname,
+        String lastname,
+        String email
+) {}
