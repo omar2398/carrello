@@ -11,9 +11,6 @@
   </component>
   <component name="DBNavigator.Project.DatabaseAssistantManager">
     <assistants>
-      <assistant-state connection-id="d9c49b34-58e5-40a6-b671-9ad97a7ace11" assistant-type="SELECT_AI" default-profile-name="" selected-chat-id="" availability="UNAVAILABLE" acknowledgement="NONE">
-        <tools />
-      </assistant-state>
       <assistant-state connection-id="d9c49b34-58e5-40a6-b671-9ad97a7ace11" assistant-type="PUBLIC" default-profile-name="" selected-chat-id="B34ED751BED44AB18F590E261CFE30A8" availability="AVAILABLE" acknowledgement="ENGAGED" selected="true">
         <chats>
           <chat id="B34ED751BED44AB18F590E261CFE30A8" title="" session-signature="" timestamp="1775488093877">
@@ -23,16 +20,19 @@
         </chats>
         <tools />
       </assistant-state>
-      <assistant-state connection-id="virtual-postgres-connection" assistant-type="SELECT_AI" default-profile-name="" selected-chat-id="" availability="UNAVAILABLE" acknowledgement="NONE">
+      <assistant-state connection-id="d9c49b34-58e5-40a6-b671-9ad97a7ace11" assistant-type="SELECT_AI" default-profile-name="" selected-chat-id="" availability="UNAVAILABLE" acknowledgement="NONE">
         <tools />
       </assistant-state>
       <assistant-state connection-id="virtual-postgres-connection" assistant-type="PUBLIC" default-profile-name="" selected-chat-id="" availability="AVAILABLE" acknowledgement="NONE" selected="true">
         <tools />
       </assistant-state>
-      <assistant-state connection-id="dc4c9a6d-b69c-4bb3-a9eb-a5dd3da2dd46" assistant-type="SELECT_AI" default-profile-name="" selected-chat-id="" availability="UNAVAILABLE" acknowledgement="NONE">
+      <assistant-state connection-id="virtual-postgres-connection" assistant-type="SELECT_AI" default-profile-name="" selected-chat-id="" availability="UNAVAILABLE" acknowledgement="NONE">
         <tools />
       </assistant-state>
       <assistant-state connection-id="dc4c9a6d-b69c-4bb3-a9eb-a5dd3da2dd46" assistant-type="PUBLIC" default-profile-name="" selected-chat-id="" availability="AVAILABLE" acknowledgement="NONE" selected="true">
+        <tools />
+      </assistant-state>
+      <assistant-state connection-id="dc4c9a6d-b69c-4bb3-a9eb-a5dd3da2dd46" assistant-type="SELECT_AI" default-profile-name="" selected-chat-id="" availability="UNAVAILABLE" acknowledgement="NONE">
         <tools />
       </assistant-state>
     </assistants>

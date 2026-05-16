@@ -3,6 +3,7 @@ package com.carello.order.service;
 import com.carello.order.client.ProductClient;
 import com.carello.order.client.customer.CustomerClient;
 import com.carello.order.exception.CreateOrderException;
+import com.carello.order.exception.OrderNotFoundException;
 import com.carello.order.kafka.OrderProducer;
 import com.carello.order.mapper.OrderMapper;
 import com.carello.order.record.*;
@@ -11,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -55,16 +57,13 @@ public class OrderService {
 
     return order.getId();
   }
-
-  public Integer updateOrder(OrderRequest request) {
-    return null;
-  }
-
   public List<OrderResponse> findAll() {
-    return null;
+    return repo.findAll().stream().map(mapper::toResponse).collect(Collectors.toList());
   }
 
   public OrderResponse findById(Integer id) {
-    return null;
+    return repo.findById(id)
+        .map(mapper::toResponse)
+        .orElseThrow(() -> new OrderNotFoundException("Order with id:" + id + "is not found"));
   }
 }

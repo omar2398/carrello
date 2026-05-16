@@ -21,11 +21,6 @@ public class OrderController {
     public ResponseEntity<Integer> createOrder(@RequestBody @Valid OrderRequest request){
         return ResponseEntity.ok(orderService.createOrder(request));
     }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<Integer> updateOrder(@RequestBody OrderRequest request, @PathVariable Integer id){
-        return ResponseEntity.ok(orderService.updateOrder(request));
-    }
     @GetMapping
     public ResponseEntity<List<OrderResponse>> findAll(){
         return ResponseEntity.ok(orderService.findAll());
