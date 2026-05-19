@@ -45,6 +45,7 @@ public class OrderService {
     }
     // @ToDo
     // 5- start payment process
+
     // 6- send the order confirmation message to the notification service using Kafk
     orderProducer.sendOrderConfirmation(
         OrderConfirmation.builder()
