@@ -2,6 +2,7 @@ package com.carello.order.service;
 
 import com.carello.order.client.ProductClient;
 import com.carello.order.client.customer.CustomerClient;
+import com.carello.order.client.payment.PaymentClient;
 import com.carello.order.exception.CreateOrderException;
 import com.carello.order.exception.OrderNotFoundException;
 import com.carello.order.kafka.OrderProducer;
@@ -23,6 +24,7 @@ public class OrderService {
   private final OrderMapper mapper;
   private final OrderLineService orderLineService;
   private final OrderProducer orderProducer;
+  private final PaymentClient paymentClient;
 
   public Integer createOrder(OrderRequest request) {
     // 1- check the customer -> customer service -> using OpenFeign
@@ -44,8 +46,16 @@ public class OrderService {
               null, order.getId(), purchaseRequest.productId(), purchaseRequest.quantity()));
     }
     // @ToDo
-    // 5- start payment process
-
+    // 5- start payment proces
+    paymentClient.requestOrderPayment(
+        paymentRequest
+            .builder()
+            .orderId(order.getId())
+            .orderReference(order.getReference())
+            .paymentMethod(request.paymentMethod())
+            .amount(request.totalAmount())
+            .customer(customer)
+            .build());
     // 6- send the order confirmation message to the notification service using Kafk
     orderProducer.sendOrderConfirmation(
         OrderConfirmation.builder()
@@ -58,6 +68,7 @@ public class OrderService {
 
     return order.getId();
   }
+
   public List<OrderResponse> findAll() {
     return repo.findAll().stream().map(mapper::toResponse).collect(Collectors.toList());
   }
